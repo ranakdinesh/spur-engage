@@ -1,0 +1,322 @@
+{
+  "name": "engage",
+  "version": "0.1.0",
+  "description": "Customer engagement CRM module for companies, contacts, deals, tasks, quotes, inbox, meetings, automations, and AI-assisted business updates.",
+  "go_package": "github.com/ranakdinesh/spur-engage",
+  "private": true,
+  "status": "alpha",
+  "requires": [
+    "http",
+    "db",
+    "identity"
+  ],
+  "required_env": [],
+  "optional_env": [
+    "ENGAGE_PUBLIC_BASE_URL",
+    "ENGAGE_AI_ENABLED",
+    "ENGAGE_AUTOMATION_ENABLED"
+  ],
+  "routes": [
+    {
+      "path": "/engage",
+      "auth": true,
+      "tenant_isolated": true,
+      "description": "Authenticated Engage CRM, lead, brand, inbox, task, and automation APIs."
+    },
+    {
+      "path": "/engage/public/lead-capture/{formKey}",
+      "auth": false,
+      "tenant_isolated": false,
+      "description": "Public tenant lead capture form config and submission endpoints."
+    }
+  ],
+  "migrations": {
+    "embedded_package": "github.com/ranakdinesh/spur-engage/sql/migrations",
+    "schema": "engage",
+    "runner": "module-owned"
+  },
+  "capabilities": [
+    "crm.companies",
+    "crm.contacts",
+    "crm.deals",
+    "crm.tasks",
+    "crm.inbox",
+    "lead.capture",
+    "lead.quality",
+    "brand.context",
+    "automation.events",
+    "social.manual_planning",
+    "ads.manual_reporting",
+    "discovery.criteria"
+  ],
+  "permissions": [
+    {
+      "key": "engage.dashboard.view",
+      "description": "View the engagement dashboard and business update summary."
+    },
+    {
+      "key": "engage.leads.read",
+      "description": "Read captured, discovered, qualified, and converted leads."
+    },
+    {
+      "key": "engage.leads.write",
+      "description": "Create, update, qualify, reject, convert, and archive leads."
+    },
+    {
+      "key": "engage.branding.read",
+      "description": "Read tenant brand kit for forms, posts, ads, and campaign assets."
+    },
+    {
+      "key": "engage.branding.write",
+      "description": "Manage tenant brand kit, campaign voice, channels, and compliance defaults."
+    },
+    {
+      "key": "engage.contacts.read",
+      "description": "Read CRM contacts."
+    },
+    {
+      "key": "engage.contacts.write",
+      "description": "Create and update CRM contacts."
+    },
+    {
+      "key": "engage.companies.read",
+      "description": "Read companies and account records."
+    },
+    {
+      "key": "engage.companies.write",
+      "description": "Create and update companies and account records."
+    },
+    {
+      "key": "engage.deals.read",
+      "description": "Read pipelines, stages, deals, forecasts, and deal analytics."
+    },
+    {
+      "key": "engage.deals.write",
+      "description": "Create and update pipelines, stages, deals, products, and line items."
+    },
+    {
+      "key": "engage.tasks.read",
+      "description": "Read tasks, reminders, and daily briefs."
+    },
+    {
+      "key": "engage.tasks.write",
+      "description": "Create, update, complete, and assign tasks."
+    },
+    {
+      "key": "engage.quotes.read",
+      "description": "Read quotes, proposals, and quote activity."
+    },
+    {
+      "key": "engage.quotes.write",
+      "description": "Create, update, send, and accept quotes."
+    },
+    {
+      "key": "engage.inbox.read",
+      "description": "Read the unified engagement inbox and conversations."
+    },
+    {
+      "key": "engage.inbox.write",
+      "description": "Reply, archive, classify, and assign inbox messages."
+    },
+    {
+      "key": "engage.meetings.read",
+      "description": "Read meetings, prep briefs, notes, and transcripts."
+    },
+    {
+      "key": "engage.meetings.write",
+      "description": "Create, update, cancel, and process meetings."
+    },
+    {
+      "key": "engage.automations.read",
+      "description": "Read engagement automation rules, templates, suggestions, and logs."
+    },
+    {
+      "key": "engage.automations.write",
+      "description": "Create, update, activate, pause, and delete engagement automations."
+    },
+    {
+      "key": "engage.social.read",
+      "description": "Read social accounts, post drafts, social publishing status, and organic performance."
+    },
+    {
+      "key": "engage.social.write",
+      "description": "Create and update social accounts, post drafts, content pillars, and manual social metrics."
+    },
+    {
+      "key": "engage.social.publish",
+      "description": "Approve, schedule, publish, and retry social posts."
+    },
+    {
+      "key": "engage.calendar.read",
+      "description": "Read social, campaign, and engagement calendar items."
+    },
+    {
+      "key": "engage.calendar.write",
+      "description": "Create, schedule, reschedule, approve, and cancel calendar items."
+    },
+    {
+      "key": "engage.comments.read",
+      "description": "Read social comments, moderation queues, reply status, and comment analytics."
+    },
+    {
+      "key": "engage.comments.write",
+      "description": "Reply to, assign, classify, moderate, and convert social comments."
+    },
+    {
+      "key": "engage.ads.read",
+      "description": "Read ad accounts, campaigns, creatives, insights, budget pacing, and recommendations."
+    },
+    {
+      "key": "engage.ads.write",
+      "description": "Create and update ad planning records, manual campaign metrics, and optimization notes."
+    },
+    {
+      "key": "engage.ads.optimize",
+      "description": "Approve guarded ad optimization actions such as budget changes, pauses, and creative refreshes."
+    },
+    {
+      "key": "engage.reports.read",
+      "description": "Read advanced Engage reports for social, ads, discovery, leads, funnels, attribution, and recommendations."
+    },
+    {
+      "key": "engage.discovery.read",
+      "description": "Read discovery criteria, runs, candidates, sources, and accept/reject decisions."
+    },
+    {
+      "key": "engage.discovery.write",
+      "description": "Create and update discovery criteria, source settings, candidate review notes, and reject reasons."
+    },
+    {
+      "key": "engage.discovery.run",
+      "description": "Start, pause, resume, and replay lead discovery runs within tenant limits."
+    },
+    {
+      "key": "engage.ai.read",
+      "description": "Read AI insights, contact 360 summaries, forecasts, and recommendations."
+    },
+    {
+      "key": "engage.ai.write",
+      "description": "Generate AI drafts, summaries, scoring, suggestions, and insight jobs."
+    }
+  ],
+  "role_templates": [
+    {
+      "code": "ENGAGE_ADMIN",
+      "name": "Engage Admin",
+      "description": "Manage CRM records, pipelines, tasks, quotes, inbox workflows, automations, and AI assistance.",
+      "permissions": [
+        "engage.dashboard.view",
+        "engage.leads.read",
+        "engage.leads.write",
+        "engage.branding.read",
+        "engage.branding.write",
+        "engage.contacts.read",
+        "engage.contacts.write",
+        "engage.companies.read",
+        "engage.companies.write",
+        "engage.deals.read",
+        "engage.deals.write",
+        "engage.tasks.read",
+        "engage.tasks.write",
+        "engage.quotes.read",
+        "engage.quotes.write",
+        "engage.inbox.read",
+        "engage.inbox.write",
+        "engage.meetings.read",
+        "engage.meetings.write",
+        "engage.automations.read",
+        "engage.automations.write",
+        "engage.social.read",
+        "engage.social.write",
+        "engage.social.publish",
+        "engage.calendar.read",
+        "engage.calendar.write",
+        "engage.comments.read",
+        "engage.comments.write",
+        "engage.ads.read",
+        "engage.ads.write",
+        "engage.ads.optimize",
+        "engage.reports.read",
+        "engage.discovery.read",
+        "engage.discovery.write",
+        "engage.discovery.run",
+        "engage.ai.read",
+        "engage.ai.write"
+      ]
+    },
+    {
+      "code": "ENGAGE_OPERATOR",
+      "name": "Engage Operator",
+      "description": "Work daily with contacts, deals, tasks, quotes, inbox messages, meetings, and AI suggestions.",
+      "permissions": [
+        "engage.dashboard.view",
+        "engage.leads.read",
+        "engage.leads.write",
+        "engage.branding.read",
+        "engage.branding.write",
+        "engage.contacts.read",
+        "engage.contacts.write",
+        "engage.companies.read",
+        "engage.companies.write",
+        "engage.deals.read",
+        "engage.deals.write",
+        "engage.tasks.read",
+        "engage.tasks.write",
+        "engage.quotes.read",
+        "engage.quotes.write",
+        "engage.inbox.read",
+        "engage.inbox.write",
+        "engage.meetings.read",
+        "engage.meetings.write",
+        "engage.social.read",
+        "engage.social.write",
+        "engage.calendar.read",
+        "engage.calendar.write",
+        "engage.comments.read",
+        "engage.comments.write",
+        "engage.ads.read",
+        "engage.ads.write",
+        "engage.reports.read",
+        "engage.discovery.read",
+        "engage.discovery.write",
+        "engage.ai.read"
+      ]
+    },
+    {
+      "code": "ENGAGE_READONLY",
+      "name": "Engage Read Only",
+      "description": "View engagement records, inbox, tasks, quotes, analytics, and AI insight summaries.",
+      "permissions": [
+        "engage.dashboard.view",
+        "engage.leads.read",
+        "engage.branding.read",
+        "engage.contacts.read",
+        "engage.companies.read",
+        "engage.deals.read",
+        "engage.tasks.read",
+        "engage.quotes.read",
+        "engage.inbox.read",
+        "engage.meetings.read",
+        "engage.automations.read",
+        "engage.social.read",
+        "engage.calendar.read",
+        "engage.comments.read",
+        "engage.ads.read",
+        "engage.reports.read",
+        "engage.discovery.read",
+        "engage.ai.read"
+      ]
+    }
+  ],
+  "has_sqlc": true,
+  "sqlc_config": "sqlc.yaml",
+  "config_struct": "EngageConfig",
+  "config_env_prefix": "ENGAGE_",
+  "app_field": "Engage *engage.Module",
+  "app_value": "Engage: engageModule,",
+  "wire_code": {
+    "import": "identitydomain \"github.com/ranakdinesh/spur-identity/core/domain\"\n\tengage \"github.com/ranakdinesh/spur-engage\"\n\tengagepermissions \"github.com/ranakdinesh/spur-engage/pkg/permissions\"",
+    "init": "engageLog := infra.Log.Logger()\nengageModule, err := engage.New(ctx, engage.Options{DB: infra.DB, Log: &engageLog, Cfg: engage.Config{PublicBaseURL: cfg.EngagePublicBaseURL, AIEnabled: cfg.EngageAIEnabled, AutomationEnabled: cfg.EngageAutomationEnabled}})\nif err != nil { return nil, fmt.Errorf(\"engage: %w\", err) }\nengagePermissions := make([]identitydomain.ManifestPermission, 0, len(engagepermissions.Catalog))\nfor _, permission := range engagepermissions.Catalog { engagePermissions = append(engagePermissions, identitydomain.ManifestPermission{Slug: permission.Key, Description: permission.Description}) }\nengageRoleTemplates := make([]identitydomain.ManifestRoleTemplate, 0, len(engagepermissions.RoleTemplates))\nfor _, template := range engagepermissions.RoleTemplates { engageRoleTemplates = append(engageRoleTemplates, identitydomain.ManifestRoleTemplate{Code: template.Code, Name: template.Name, Description: template.Description, Permissions: append([]string(nil), template.Permissions...)}) }\nif err := identityModule.Services.ModuleService.RegisterManifest(ctx, identitydomain.Manifest{Name: \"Engage\", Code: engagepermissions.ModuleCode, Description: \"Customer engagement CRM, lead capture, brand context, social planning, ads reporting, discovery, and automation intent.\", Permissions: engagePermissions, RoleTemplates: engageRoleTemplates}); err != nil { return nil, fmt.Errorf(\"register engage manifest: %w\", err) }",
+    "routes": "r.Group(func(r chi.Router) { r.Use(identityModule.AuthMiddleware()); r.Use(identityModule.TenantIsolation()); engageModule.RegisterRoutes(r) })\nengageModule.RegisterPublicRoutes(r)"
+  }
+}

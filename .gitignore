@@ -1,0 +1,8 @@
+.DS_Store
+.idea/
+.vscode/
+.gocache/
+coverage.out
+dist/
+tmp/
+*.log
