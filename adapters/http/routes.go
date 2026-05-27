@@ -76,6 +76,46 @@ func RegisterRoutes(r chi.Router, h *Handler) {
 			r.Post("/threads/{threadID}/reply", h.SendInboxReply)
 			r.Get("/threads/{threadID}/messages", h.ListInboxMessages)
 		})
+		r.Route("/social", func(r chi.Router) {
+			r.Get("/calendar", h.ListSocialCalendar)
+			r.Route("/assets", func(r chi.Router) {
+				r.Get("/", h.ListSocialAssets)
+				r.Post("/", h.CreateSocialAsset)
+			})
+			r.Route("/accounts", func(r chi.Router) {
+				r.Get("/", h.ListSocialAccounts)
+				r.Post("/", h.CreateSocialAccount)
+				r.Get("/{accountID}", h.GetSocialAccount)
+				r.Patch("/{accountID}", h.UpdateSocialAccount)
+				r.Delete("/{accountID}", h.ArchiveSocialAccount)
+			})
+			r.Route("/pillars", func(r chi.Router) {
+				r.Get("/", h.ListSocialContentPillars)
+				r.Post("/", h.CreateSocialContentPillar)
+				r.Patch("/{pillarID}", h.UpdateSocialContentPillar)
+				r.Delete("/{pillarID}", h.ArchiveSocialContentPillar)
+			})
+			r.Route("/briefs", func(r chi.Router) {
+				r.Get("/", h.ListSocialContentBriefs)
+				r.Post("/", h.CreateSocialContentBrief)
+				r.Get("/{briefID}", h.GetSocialContentBrief)
+				r.Patch("/{briefID}", h.UpdateSocialContentBrief)
+				r.Delete("/{briefID}", h.ArchiveSocialContentBrief)
+				r.Post("/{briefID}/post-package", h.CreateSocialContentPackageFromBrief)
+			})
+			r.Route("/posts", func(r chi.Router) {
+				r.Get("/", h.ListSocialPosts)
+				r.Post("/", h.CreateSocialPost)
+				r.Post("/packages", h.CreateSocialContentPackage)
+				r.Get("/{postID}", h.GetSocialPost)
+				r.Patch("/{postID}", h.UpdateSocialPost)
+				r.Delete("/{postID}", h.ArchiveSocialPost)
+				r.Post("/{postID}/review", h.SubmitSocialPostForReview)
+				r.Post("/{postID}/approve", h.ApproveSocialPost)
+				r.Post("/{postID}/schedule", h.ScheduleSocialPost)
+			})
+			r.Post("/channels/{channelID}/result", h.RecordSocialPostChannelResult)
+		})
 	})
 }
 

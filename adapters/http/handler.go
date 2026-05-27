@@ -27,10 +27,11 @@ type Handler struct {
 	deals            ports.DealService
 	tasks            ports.TaskService
 	inbox            ports.InboxService
+	social           ports.SocialService
 }
 
-func NewHandler(status ports.StatusService, dashboard ports.DashboardService, brands ports.BrandService, leads ports.LeadService, automationEvents ports.AutomationEventService, companies ports.CompanyService, contacts ports.ContactService, pipelines ports.PipelineService, deals ports.DealService, tasks ports.TaskService, inbox ports.InboxService) *Handler {
-	return &Handler{status: status, dashboard: dashboard, brands: brands, leads: leads, automationEvents: automationEvents, companies: companies, contacts: contacts, pipelines: pipelines, deals: deals, tasks: tasks, inbox: inbox}
+func NewHandler(status ports.StatusService, dashboard ports.DashboardService, brands ports.BrandService, leads ports.LeadService, automationEvents ports.AutomationEventService, companies ports.CompanyService, contacts ports.ContactService, pipelines ports.PipelineService, deals ports.DealService, tasks ports.TaskService, inbox ports.InboxService, social ports.SocialService) *Handler {
+	return &Handler{status: status, dashboard: dashboard, brands: brands, leads: leads, automationEvents: automationEvents, companies: companies, contacts: contacts, pipelines: pipelines, deals: deals, tasks: tasks, inbox: inbox, social: social}
 }
 
 func (h *Handler) Status(w http.ResponseWriter, r *http.Request) {

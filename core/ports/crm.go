@@ -33,6 +33,158 @@ type AutomationEventListOptions struct {
 	EventType string
 }
 
+type SocialAccountListOptions struct {
+	ListOptions
+	Provider string
+}
+
+type SocialPostListOptions struct {
+	ListOptions
+	Status string
+}
+
+type SocialContentBriefListOptions struct {
+	ListOptions
+	Status string
+}
+
+type SocialAssetListOptions struct {
+	ListOptions
+	AssetType string
+}
+
+type SocialCalendarOptions struct {
+	ListOptions
+	StartAt time.Time
+	EndAt   time.Time
+}
+
+type SocialAccountInput struct {
+	Provider          domain.SocialProvider    `json:"provider"`
+	AccountType       domain.SocialAccountType `json:"account_type"`
+	ExternalAccountID *string                  `json:"external_account_id"`
+	Handle            string                   `json:"handle"`
+	DisplayName       string                   `json:"display_name"`
+	ProfileURL        *string                  `json:"profile_url"`
+	ConnectionMode    string                   `json:"connection_mode"`
+	Capabilities      []string                 `json:"capabilities"`
+	Permissions       []string                 `json:"permissions"`
+	ConnectedByUserID *uuid.UUID               `json:"connected_by_user_id"`
+	Metadata          map[string]any           `json:"metadata"`
+}
+
+type SocialContentPillarInput struct {
+	Name        string  `json:"name"`
+	Description *string `json:"description"`
+	Color       *string `json:"color"`
+}
+
+type SocialContentBriefInput struct {
+	PillarID          *uuid.UUID                `json:"pillar_id"`
+	CreatedByUserID   *uuid.UUID                `json:"created_by_user_id"`
+	Title             string                    `json:"title"`
+	CampaignName      *string                   `json:"campaign_name"`
+	Objective         string                    `json:"objective"`
+	CreationMode      domain.SocialCreationMode `json:"creation_mode"`
+	ContentFormat     domain.SocialPostFormat   `json:"content_format"`
+	Audience          *string                   `json:"audience"`
+	Offer             *string                   `json:"offer"`
+	Topic             string                    `json:"topic"`
+	KeyMessage        *string                   `json:"key_message"`
+	CTA               *string                   `json:"cta"`
+	CreativeDirection *string                   `json:"creative_direction"`
+	VisualPrompt      *string                   `json:"visual_prompt"`
+	CopyPrompt        *string                   `json:"copy_prompt"`
+	BrandSnapshot     map[string]any            `json:"brand_snapshot"`
+	AIMasterPrompt    *string                   `json:"ai_master_prompt"`
+	AITaskPrompt      *string                   `json:"ai_task_prompt"`
+	Metadata          map[string]any            `json:"metadata"`
+}
+
+type SocialContentPackageInput struct {
+	BriefID        *uuid.UUID                `json:"brief_id"`
+	Post           SocialPostInput           `json:"post"`
+	AutoSubmit     bool                      `json:"auto_submit"`
+	BrandSnapshot  map[string]any            `json:"brand_snapshot"`
+	GenerationMode domain.SocialCreationMode `json:"generation_mode"`
+}
+
+type SocialPostChannelInput struct {
+	SocialAccountID uuid.UUID `json:"social_account_id"`
+}
+
+type SocialPostAssetInput struct {
+	AssetID   uuid.UUID      `json:"asset_id"`
+	VariantID *uuid.UUID     `json:"variant_id"`
+	Usage     string         `json:"usage"`
+	SortOrder int            `json:"sort_order"`
+	Metadata  map[string]any `json:"metadata"`
+}
+
+type SocialPostVariantInput struct {
+	Provider      domain.SocialProvider   `json:"provider"`
+	PostFormat    domain.SocialPostFormat `json:"post_format"`
+	CopyText      string                  `json:"copy_text"`
+	Headline      *string                 `json:"headline"`
+	LinkURL       *string                 `json:"link_url"`
+	CTALabel      *string                 `json:"cta_label"`
+	Hashtags      []string                `json:"hashtags"`
+	PlatformNotes *string                 `json:"platform_notes"`
+	Metadata      map[string]any          `json:"metadata"`
+}
+
+type SocialPostInput struct {
+	PillarID        *uuid.UUID               `json:"pillar_id"`
+	ContentBriefID  *uuid.UUID               `json:"content_brief_id"`
+	Title           string                   `json:"title"`
+	Body            string                   `json:"body"`
+	Objective       string                   `json:"objective"`
+	ScheduledAt     *time.Time               `json:"scheduled_at"`
+	OwnerUserID     *uuid.UUID               `json:"owner_user_id"`
+	ComplianceNotes *string                  `json:"compliance_notes"`
+	UTMSource       *string                  `json:"utm_source"`
+	UTMMedium       *string                  `json:"utm_medium"`
+	UTMCampaign     *string                  `json:"utm_campaign"`
+	Metadata        map[string]any           `json:"metadata"`
+	Channels        []SocialPostChannelInput `json:"channels"`
+	Assets          []SocialPostAssetInput   `json:"assets"`
+	Variants        []SocialPostVariantInput `json:"variants"`
+}
+
+type SocialAssetInput struct {
+	AssetType       domain.SocialAssetType `json:"asset_type"`
+	Source          string                 `json:"source"`
+	ObjectID        *uuid.UUID             `json:"object_id"`
+	ObjectKey       *string                `json:"object_key"`
+	ExternalURL     *string                `json:"external_url"`
+	Filename        *string                `json:"filename"`
+	ContentType     *string                `json:"content_type"`
+	SizeBytes       int64                  `json:"size_bytes"`
+	Width           *int                   `json:"width"`
+	Height          *int                   `json:"height"`
+	DurationMS      *int                   `json:"duration_ms"`
+	AltText         *string                `json:"alt_text"`
+	Caption         *string                `json:"caption"`
+	Checksum        *string                `json:"checksum"`
+	CreatedByUserID *uuid.UUID             `json:"created_by_user_id"`
+	Metadata        map[string]any         `json:"metadata"`
+}
+
+type SocialPostApprovalInput struct {
+	RequestedByUserID *uuid.UUID `json:"requested_by_user_id"`
+	ReviewerUserID    *uuid.UUID `json:"reviewer_user_id"`
+	ApprovedByUserID  *uuid.UUID `json:"approved_by_user_id"`
+	Comment           *string    `json:"comment"`
+}
+
+type SocialPostPublishResultInput struct {
+	PublishedURL   *string        `json:"published_url"`
+	ProviderPostID *string        `json:"provider_post_id"`
+	PublishedAt    *time.Time     `json:"published_at"`
+	Metrics        map[string]any `json:"metrics"`
+	ErrorMessage   *string        `json:"error_message"`
+}
+
 type AutomationEventCreateInput struct {
 	EventType      string
 	AggregateType  string
@@ -516,6 +668,42 @@ type InboxRepository interface {
 	ArchiveInboxThread(ctx context.Context, tenantID, threadID uuid.UUID) error
 }
 
+type SocialRepository interface {
+	CreateSocialAccount(ctx context.Context, account *domain.SocialAccount) (*domain.SocialAccount, error)
+	GetSocialAccount(ctx context.Context, tenantID, accountID uuid.UUID) (*domain.SocialAccount, error)
+	ListSocialAccounts(ctx context.Context, tenantID uuid.UUID, opt SocialAccountListOptions) (*ListResult[domain.SocialAccount], error)
+	UpdateSocialAccount(ctx context.Context, account *domain.SocialAccount) (*domain.SocialAccount, error)
+	ArchiveSocialAccount(ctx context.Context, tenantID, accountID uuid.UUID) error
+	CreateSocialContentPillar(ctx context.Context, pillar *domain.SocialContentPillar) (*domain.SocialContentPillar, error)
+	GetSocialContentPillar(ctx context.Context, tenantID, pillarID uuid.UUID) (*domain.SocialContentPillar, error)
+	ListSocialContentPillars(ctx context.Context, tenantID uuid.UUID, opt ListOptions) (*ListResult[domain.SocialContentPillar], error)
+	UpdateSocialContentPillar(ctx context.Context, pillar *domain.SocialContentPillar) (*domain.SocialContentPillar, error)
+	ArchiveSocialContentPillar(ctx context.Context, tenantID, pillarID uuid.UUID) error
+	CreateSocialContentBrief(ctx context.Context, brief *domain.SocialContentBrief) (*domain.SocialContentBrief, error)
+	GetSocialContentBrief(ctx context.Context, tenantID, briefID uuid.UUID) (*domain.SocialContentBrief, error)
+	ListSocialContentBriefs(ctx context.Context, tenantID uuid.UUID, opt SocialContentBriefListOptions) (*ListResult[domain.SocialContentBrief], error)
+	UpdateSocialContentBrief(ctx context.Context, brief *domain.SocialContentBrief) (*domain.SocialContentBrief, error)
+	MarkSocialContentBriefConverted(ctx context.Context, tenantID, briefID, postID uuid.UUID) (*domain.SocialContentBrief, error)
+	ArchiveSocialContentBrief(ctx context.Context, tenantID, briefID uuid.UUID) error
+	CreateSocialPost(ctx context.Context, post *domain.SocialPost) (*domain.SocialPost, error)
+	GetSocialPost(ctx context.Context, tenantID, postID uuid.UUID) (*domain.SocialPost, error)
+	ListSocialPosts(ctx context.Context, tenantID uuid.UUID, opt SocialPostListOptions) (*ListResult[domain.SocialPost], error)
+	ListSocialPostsForCalendar(ctx context.Context, tenantID uuid.UUID, opt SocialCalendarOptions) (*ListResult[domain.SocialPost], error)
+	UpdateSocialPost(ctx context.Context, post *domain.SocialPost) (*domain.SocialPost, error)
+	ArchiveSocialPost(ctx context.Context, tenantID, postID uuid.UUID) error
+	ReplaceSocialPostChannels(ctx context.Context, tenantID uuid.UUID, post *domain.SocialPost) error
+	ListSocialPostChannels(ctx context.Context, tenantID, postID uuid.UUID) ([]*domain.SocialPostChannel, error)
+	UpdateSocialPostChannelResult(ctx context.Context, tenantID, channelID uuid.UUID, input SocialPostPublishResultInput) (*domain.SocialPostChannel, error)
+	CreateSocialAsset(ctx context.Context, asset *domain.SocialAsset) (*domain.SocialAsset, error)
+	ListSocialAssets(ctx context.Context, tenantID uuid.UUID, opt SocialAssetListOptions) (*ListResult[domain.SocialAsset], error)
+	UpsertSocialPostVariant(ctx context.Context, tenantID uuid.UUID, postID uuid.UUID, input SocialPostVariantInput) (*domain.SocialPostVariant, error)
+	ListSocialPostVariants(ctx context.Context, tenantID, postID uuid.UUID) ([]*domain.SocialPostVariant, error)
+	AttachSocialPostAsset(ctx context.Context, tenantID uuid.UUID, postID uuid.UUID, input SocialPostAssetInput) (*domain.SocialPostAsset, error)
+	ListSocialPostAssets(ctx context.Context, tenantID, postID uuid.UUID) ([]*domain.SocialPostAsset, error)
+	CreateSocialPostApproval(ctx context.Context, tenantID, postID uuid.UUID, input SocialPostApprovalInput, decision string) (*domain.SocialPostApproval, error)
+	ListSocialPostApprovals(ctx context.Context, tenantID, postID uuid.UUID) ([]*domain.SocialPostApproval, error)
+}
+
 type CompanyService interface {
 	CreateCompany(ctx context.Context, tenantID uuid.UUID, input CompanyCreateInput) (*domain.Company, error)
 	GetCompany(ctx context.Context, tenantID, companyID uuid.UUID) (*domain.Company, error)
@@ -603,6 +791,36 @@ type InboxService interface {
 	UpdateInboxThread(ctx context.Context, tenantID, threadID uuid.UUID, input InboxThreadUpdateInput) (*domain.InboxThread, error)
 	MarkInboxThreadRead(ctx context.Context, tenantID, threadID uuid.UUID) (*domain.InboxThread, error)
 	ArchiveInboxThread(ctx context.Context, tenantID, threadID uuid.UUID) error
+}
+
+type SocialService interface {
+	CreateSocialAccount(ctx context.Context, tenantID uuid.UUID, input SocialAccountInput) (*domain.SocialAccount, error)
+	GetSocialAccount(ctx context.Context, tenantID, accountID uuid.UUID) (*domain.SocialAccount, error)
+	ListSocialAccounts(ctx context.Context, tenantID uuid.UUID, opt SocialAccountListOptions) (*ListResult[domain.SocialAccount], error)
+	UpdateSocialAccount(ctx context.Context, tenantID, accountID uuid.UUID, input SocialAccountInput) (*domain.SocialAccount, error)
+	ArchiveSocialAccount(ctx context.Context, tenantID, accountID uuid.UUID) error
+	CreateSocialContentPillar(ctx context.Context, tenantID uuid.UUID, input SocialContentPillarInput) (*domain.SocialContentPillar, error)
+	ListSocialContentPillars(ctx context.Context, tenantID uuid.UUID, opt ListOptions) (*ListResult[domain.SocialContentPillar], error)
+	UpdateSocialContentPillar(ctx context.Context, tenantID, pillarID uuid.UUID, input SocialContentPillarInput) (*domain.SocialContentPillar, error)
+	ArchiveSocialContentPillar(ctx context.Context, tenantID, pillarID uuid.UUID) error
+	CreateSocialContentBrief(ctx context.Context, tenantID uuid.UUID, input SocialContentBriefInput) (*domain.SocialContentBrief, error)
+	GetSocialContentBrief(ctx context.Context, tenantID, briefID uuid.UUID) (*domain.SocialContentBrief, error)
+	ListSocialContentBriefs(ctx context.Context, tenantID uuid.UUID, opt SocialContentBriefListOptions) (*ListResult[domain.SocialContentBrief], error)
+	UpdateSocialContentBrief(ctx context.Context, tenantID, briefID uuid.UUID, input SocialContentBriefInput) (*domain.SocialContentBrief, error)
+	ArchiveSocialContentBrief(ctx context.Context, tenantID, briefID uuid.UUID) error
+	CreateSocialContentPackage(ctx context.Context, tenantID uuid.UUID, input SocialContentPackageInput) (*domain.SocialPost, error)
+	CreateSocialPost(ctx context.Context, tenantID uuid.UUID, input SocialPostInput) (*domain.SocialPost, error)
+	GetSocialPost(ctx context.Context, tenantID, postID uuid.UUID) (*domain.SocialPost, error)
+	ListSocialPosts(ctx context.Context, tenantID uuid.UUID, opt SocialPostListOptions) (*ListResult[domain.SocialPost], error)
+	ListSocialPostsForCalendar(ctx context.Context, tenantID uuid.UUID, opt SocialCalendarOptions) (*ListResult[domain.SocialPost], error)
+	UpdateSocialPost(ctx context.Context, tenantID, postID uuid.UUID, input SocialPostInput) (*domain.SocialPost, error)
+	SubmitSocialPostForReview(ctx context.Context, tenantID, postID uuid.UUID) (*domain.SocialPost, error)
+	ApproveSocialPost(ctx context.Context, tenantID, postID uuid.UUID, input SocialPostApprovalInput) (*domain.SocialPost, error)
+	ScheduleSocialPost(ctx context.Context, tenantID, postID uuid.UUID, scheduledAt time.Time) (*domain.SocialPost, error)
+	RecordSocialPostChannelResult(ctx context.Context, tenantID, channelID uuid.UUID, input SocialPostPublishResultInput) (*domain.SocialPostChannel, error)
+	ArchiveSocialPost(ctx context.Context, tenantID, postID uuid.UUID) error
+	CreateSocialAsset(ctx context.Context, tenantID uuid.UUID, input SocialAssetInput) (*domain.SocialAsset, error)
+	ListSocialAssets(ctx context.Context, tenantID uuid.UUID, opt SocialAssetListOptions) (*ListResult[domain.SocialAsset], error)
 }
 
 type MessageDispatcher interface {

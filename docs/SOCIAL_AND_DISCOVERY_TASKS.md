@@ -11,8 +11,11 @@ The implementation must stay SQLC-first, pgx v5, hexagonal, and module-safe. Eng
 - [x] Tenant brand kit exists for forms and future campaign assets.
 - [x] Lead scoring and lead quality checks exist.
 - [x] Abuse protection groundwork exists for public forms.
-- [ ] Social account connection does not exist.
-- [ ] Post composer/calendar does not exist.
+- [x] Social manual account records exist.
+- [x] Basic post draft/review/schedule APIs exist.
+- [ ] Social account verification, OAuth approval, and token health are not complete.
+- [x] Content-brief and package composer foundation exists for manual creative, AI-assisted brief, and brand-card intent.
+- [ ] Real AI generation, provider publishing, and media upload through storage orchestration are not complete.
 - [ ] Comment inbox/reply workflow does not exist.
 - [ ] Meta/Google ads management does not exist.
 - [ ] Internet lead discovery criteria/runs/candidates do not exist.
@@ -35,7 +38,9 @@ The implementation must stay SQLC-first, pgx v5, hexagonal, and module-safe. Eng
   - `engage.discovery.read`
   - `engage.discovery.write`
   - `engage.discovery.run`
-- [ ] Define public DTOs for social posts, calendar items, ad recommendations, and discovery candidates.
+- [x] Define first public DTOs for social accounts, post drafts, channels, and calendar listing.
+- [x] Define content-brief/package DTOs for brand context, creation mode, media, platform variants, approvals, and publish-job readiness.
+- [ ] Define ad recommendation and discovery candidate DTOs.
 - [ ] Document provider boundaries:
   - Meta/Facebook/Instagram posting and comments through official APIs.
   - Google Ads through Google Ads API.
@@ -49,11 +54,14 @@ The first build must work for a normal user even before provider integrations ar
 
 - [ ] User opens Engage and sees a clear Social/Ads/Discovery navigation path.
 - [ ] User completes tenant brand profile before creating public posts or ads.
-- [ ] User adds social and ads accounts in manual/sandbox mode.
+- [x] User adds social accounts in manual mode.
+- [ ] User requests/approves real social account connection before provider publishing.
 - [ ] User defines content pillars, target audience, offers, keywords, and restricted claims.
-- [ ] User creates a post draft manually.
+- [x] User creates a content brief and content package manually.
+- [x] User creates an asset-first post draft with media URL, platform variants, previews, and validation.
+- [x] User can capture AI-ready brand context and prompts without pretending Citual is a full design studio.
 - [ ] User selects target channels and campaign objective.
-- [ ] User adds media, landing page, UTM values, and compliance notes.
+- [ ] User adds media assets, landing page, UTM values, alt text, captions, thumbnails, subtitles, and compliance notes.
 - [ ] User reviews and approves the draft.
 - [ ] User schedules the post on a calendar.
 - [ ] User can manually record published links and metrics until provider APIs are connected.
@@ -93,13 +101,19 @@ Engage reporting is for advanced business users, not only simple counters. Repor
 - [ ] Recommendation report:
   - prioritized actions with expected impact, effort, risk, confidence, and evidence behind every suggestion.
 
-## Phase 2 - Social Account Connections
+## Phase 2 - Social Account Connections And Approval
 
 - [ ] Create domain models:
   - `SocialAccount`
   - `SocialProviderConnection`
   - `SocialAccountStatus`
   - `SocialCapability`
+- [ ] Add account identity controls:
+  - account type: company page, personal profile, creator account, ad account, group, other
+  - external provider account ID
+  - OAuth auth status: manual, pending, connected, expired, revoked, failed
+  - approval status: requested, approved, rejected
+  - connected by user, approved by user, permissions granted, token expiry
 - [ ] Add migration and RLS-protected tables:
   - `engage.social_provider_connections`
   - `engage.social_accounts`
@@ -109,26 +123,67 @@ Engage reporting is for advanced business users, not only simple counters. Repor
 - [ ] Add core ports for social provider adapters.
 - [ ] Add service for listing, connecting, disconnecting, and syncing social accounts.
 - [ ] Add HTTP APIs for social account management.
-- [ ] Add UI page under Engage for connected social accounts.
+- [x] Add first UI page under Engage for manual social accounts.
+- [ ] Add verified account connection modal with request/approval states.
 
-## Phase 3 - Post Composer And Calendar
+## Phase 3 - Asset-First Post Composer And Calendar
 
-- [ ] Create domain models:
+Posts must be treated as multimedia campaign objects, not plain text. The UI composer should be a reusable modal component used from Social Hub, Calendar, Campaigns, and later Ads. The modal must support drafts, assets, per-platform variants, approval comments, scheduling, and preview.
+
+- [x] Create domain models:
+  - `SocialContentBrief`
+  - `SocialCreationMode`
+  - `SocialContentBriefStatus`
+- [ ] Complete remaining domain models:
   - `SocialPost`
   - `SocialPostChannel`
+  - `SocialPostVariant`
+  - `SocialAsset`
   - `SocialPostAsset`
+  - `SocialPostApproval`
+  - `SocialPublishJob`
   - `SocialCalendarItem`
   - `SocialApprovalStatus`
   - `SocialPublishStatus`
-- [ ] Add migrations:
+- [x] Add migrations:
+  - `engage.social_content_briefs`
+  - `content_brief_id` on `engage.social_posts`
+- [ ] Complete remaining migrations:
   - `engage.social_posts`
   - `engage.social_post_channels`
+  - `engage.social_post_variants`
+  - `engage.social_assets`
   - `engage.social_post_assets`
+  - `engage.social_post_approvals`
+  - `engage.social_publish_jobs`
   - `engage.social_calendar_items`
-- [ ] Add SQLC query files:
+- [x] Add SQLC query files:
+  - `sql/queries/social.sql`
+  - `sql/queries/social_composer.sql`
+  - `sql/queries/social_content_briefs.sql`
+- [ ] Split social SQLC query files further as the module grows:
+  - `sql/queries/social_accounts.sql`
   - `sql/queries/social_posts.sql`
+  - `sql/queries/social_assets.sql`
+  - `sql/queries/social_approvals.sql`
   - `sql/queries/social_calendar.sql`
 - [ ] Store post images/videos through storage/template file orchestration, not direct MinIO calls.
+- [ ] Support asset types:
+  - image
+  - video
+  - audio
+  - document
+  - thumbnail
+  - subtitle/caption file
+  - external URL reference
+- [ ] Support post formats:
+  - text with link
+  - single image
+  - multi-image carousel
+  - video/reel/short
+  - story
+  - document post
+  - audio clip where supported
 - [ ] Add post lifecycle:
   - draft
   - review
@@ -140,7 +195,11 @@ Engage reporting is for advanced business users, not only simple counters. Repor
   - cancelled
 - [ ] Add content validation:
   - channel text limits
+  - per-platform format support
   - media requirements
+  - media aspect ratio/duration/size metadata
+  - alt text requirement where useful
+  - thumbnail/caption requirement for video where useful
   - link validation
   - UTM tagging
   - brand voice checks
@@ -151,10 +210,20 @@ Engage reporting is for advanced business users, not only simple counters. Repor
   - reschedule
   - cancel
   - publish now
-- [ ] Add Citual UI:
-  - calendar view
-  - composer modal
+- [x] Add Citual UI:
+  - reusable content package modal
+  - content brief fields
+  - manual creative mode
+  - AI-assisted brief mode
+  - brand-card intent mode
+  - account selector with verification state
+  - media URL asset reference
+  - per-platform copy variants
+  - preview area
   - approval state
+- [ ] Complete remaining Citual UI:
+  - media asset picker/uploader through storage
+  - calendar view
   - failed post retry action
 
 ## Phase 4 - Social Publishing Adapters

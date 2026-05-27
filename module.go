@@ -45,6 +45,7 @@ type Services struct {
 	Deals            ports.DealService
 	Tasks            ports.TaskService
 	Inbox            ports.InboxService
+	Social           ports.SocialService
 }
 
 type Module struct {
@@ -79,9 +80,10 @@ func New(ctx context.Context, opt Options) (*Module, error) {
 	tasks := services.NewTaskService(store)
 	leads := services.NewLeadServiceWithAutomationAndCaptcha(store, store, store, companies, contacts, deals, opt.PublicLeadGuard, opt.CaptchaVerifier)
 	inbox := services.NewInboxService(store, contacts, leads, opt.MessageDispatcher)
+	social := services.NewSocialService(store)
 	return &Module{
-		Services: &Services{Status: status, Dashboard: dashboard, Brands: brands, Leads: leads, AutomationEvents: automationEvents, Companies: companies, Contacts: contacts, Pipelines: pipelines, Deals: deals, Tasks: tasks, Inbox: inbox},
-		handler:  engagehttp.NewHandler(status, dashboard, brands, leads, automationEvents, companies, contacts, pipelines, deals, tasks, inbox),
+		Services: &Services{Status: status, Dashboard: dashboard, Brands: brands, Leads: leads, AutomationEvents: automationEvents, Companies: companies, Contacts: contacts, Pipelines: pipelines, Deals: deals, Tasks: tasks, Inbox: inbox, Social: social},
+		handler:  engagehttp.NewHandler(status, dashboard, brands, leads, automationEvents, companies, contacts, pipelines, deals, tasks, inbox, social),
 	}, nil
 }
 

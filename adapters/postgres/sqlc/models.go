@@ -302,6 +302,204 @@ type EngageSchemaMigrations struct {
 	AppliedAt time.Time `json:"applied_at"`
 }
 
+type EngageSocialAccounts struct {
+	ID                uuid.UUID          `json:"id"`
+	TenantID          uuid.UUID          `json:"tenant_id"`
+	Provider          string             `json:"provider"`
+	Handle            string             `json:"handle"`
+	DisplayName       string             `json:"display_name"`
+	ProfileUrl        *string            `json:"profile_url"`
+	Status            string             `json:"status"`
+	ConnectionMode    string             `json:"connection_mode"`
+	Capabilities      []string           `json:"capabilities"`
+	Metadata          json.RawMessage    `json:"metadata"`
+	LastSyncedAt      pgtype.Timestamptz `json:"last_synced_at"`
+	ArchivedAt        pgtype.Timestamptz `json:"archived_at"`
+	CreatedAt         time.Time          `json:"created_at"`
+	UpdatedAt         time.Time          `json:"updated_at"`
+	AccountType       string             `json:"account_type"`
+	ExternalAccountID *string            `json:"external_account_id"`
+	AuthStatus        string             `json:"auth_status"`
+	ApprovalStatus    string             `json:"approval_status"`
+	ConnectedByUserID pgtype.UUID        `json:"connected_by_user_id"`
+	ApprovedByUserID  pgtype.UUID        `json:"approved_by_user_id"`
+	AuthExpiresAt     pgtype.Timestamptz `json:"auth_expires_at"`
+	Permissions       []string           `json:"permissions"`
+}
+
+type EngageSocialAssets struct {
+	ID              uuid.UUID          `json:"id"`
+	TenantID        uuid.UUID          `json:"tenant_id"`
+	AssetType       string             `json:"asset_type"`
+	Source          string             `json:"source"`
+	ObjectID        pgtype.UUID        `json:"object_id"`
+	ObjectKey       *string            `json:"object_key"`
+	ExternalUrl     *string            `json:"external_url"`
+	Filename        *string            `json:"filename"`
+	ContentType     *string            `json:"content_type"`
+	SizeBytes       int64              `json:"size_bytes"`
+	Width           *int32             `json:"width"`
+	Height          *int32             `json:"height"`
+	DurationMs      *int32             `json:"duration_ms"`
+	AltText         *string            `json:"alt_text"`
+	Caption         *string            `json:"caption"`
+	Checksum        *string            `json:"checksum"`
+	Metadata        json.RawMessage    `json:"metadata"`
+	Status          string             `json:"status"`
+	CreatedByUserID pgtype.UUID        `json:"created_by_user_id"`
+	ArchivedAt      pgtype.Timestamptz `json:"archived_at"`
+	CreatedAt       time.Time          `json:"created_at"`
+	UpdatedAt       time.Time          `json:"updated_at"`
+}
+
+type EngageSocialContentBriefs struct {
+	ID                uuid.UUID          `json:"id"`
+	TenantID          uuid.UUID          `json:"tenant_id"`
+	PillarID          pgtype.UUID        `json:"pillar_id"`
+	CreatedByUserID   pgtype.UUID        `json:"created_by_user_id"`
+	ConvertedPostID   pgtype.UUID        `json:"converted_post_id"`
+	Title             string             `json:"title"`
+	CampaignName      *string            `json:"campaign_name"`
+	Objective         string             `json:"objective"`
+	CreationMode      string             `json:"creation_mode"`
+	ContentFormat     string             `json:"content_format"`
+	Audience          *string            `json:"audience"`
+	Offer             *string            `json:"offer"`
+	Topic             string             `json:"topic"`
+	KeyMessage        *string            `json:"key_message"`
+	Cta               *string            `json:"cta"`
+	CreativeDirection *string            `json:"creative_direction"`
+	VisualPrompt      *string            `json:"visual_prompt"`
+	CopyPrompt        *string            `json:"copy_prompt"`
+	BrandSnapshot     json.RawMessage    `json:"brand_snapshot"`
+	AiMasterPrompt    *string            `json:"ai_master_prompt"`
+	AiTaskPrompt      *string            `json:"ai_task_prompt"`
+	Status            string             `json:"status"`
+	Metadata          json.RawMessage    `json:"metadata"`
+	ArchivedAt        pgtype.Timestamptz `json:"archived_at"`
+	CreatedAt         time.Time          `json:"created_at"`
+	UpdatedAt         time.Time          `json:"updated_at"`
+}
+
+type EngageSocialContentPillars struct {
+	ID          uuid.UUID `json:"id"`
+	TenantID    uuid.UUID `json:"tenant_id"`
+	Name        string    `json:"name"`
+	Description *string   `json:"description"`
+	Color       *string   `json:"color"`
+	Status      string    `json:"status"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}
+
+type EngageSocialPostApprovals struct {
+	ID                uuid.UUID   `json:"id"`
+	TenantID          uuid.UUID   `json:"tenant_id"`
+	PostID            uuid.UUID   `json:"post_id"`
+	RequestedByUserID pgtype.UUID `json:"requested_by_user_id"`
+	ReviewerUserID    pgtype.UUID `json:"reviewer_user_id"`
+	Decision          string      `json:"decision"`
+	Comment           *string     `json:"comment"`
+	CreatedAt         time.Time   `json:"created_at"`
+}
+
+type EngageSocialPostAssets struct {
+	ID        uuid.UUID       `json:"id"`
+	TenantID  uuid.UUID       `json:"tenant_id"`
+	PostID    uuid.UUID       `json:"post_id"`
+	VariantID pgtype.UUID     `json:"variant_id"`
+	AssetID   uuid.UUID       `json:"asset_id"`
+	Usage     string          `json:"usage"`
+	SortOrder int32           `json:"sort_order"`
+	Metadata  json.RawMessage `json:"metadata"`
+	CreatedAt time.Time       `json:"created_at"`
+}
+
+type EngageSocialPostChannels struct {
+	ID              uuid.UUID          `json:"id"`
+	TenantID        uuid.UUID          `json:"tenant_id"`
+	PostID          uuid.UUID          `json:"post_id"`
+	SocialAccountID uuid.UUID          `json:"social_account_id"`
+	Provider        string             `json:"provider"`
+	Status          string             `json:"status"`
+	ProviderPostID  *string            `json:"provider_post_id"`
+	PublishedUrl    *string            `json:"published_url"`
+	ScheduledAt     pgtype.Timestamptz `json:"scheduled_at"`
+	PublishedAt     pgtype.Timestamptz `json:"published_at"`
+	Metrics         json.RawMessage    `json:"metrics"`
+	LastMetricsAt   pgtype.Timestamptz `json:"last_metrics_at"`
+	ErrorMessage    *string            `json:"error_message"`
+	CreatedAt       time.Time          `json:"created_at"`
+	UpdatedAt       time.Time          `json:"updated_at"`
+}
+
+type EngageSocialPostVariants struct {
+	ID               uuid.UUID       `json:"id"`
+	TenantID         uuid.UUID       `json:"tenant_id"`
+	PostID           uuid.UUID       `json:"post_id"`
+	Provider         string          `json:"provider"`
+	PostFormat       string          `json:"post_format"`
+	CopyText         string          `json:"copy_text"`
+	Headline         *string         `json:"headline"`
+	LinkUrl          *string         `json:"link_url"`
+	CtaLabel         *string         `json:"cta_label"`
+	Hashtags         []string        `json:"hashtags"`
+	PlatformNotes    *string         `json:"platform_notes"`
+	ValidationStatus string          `json:"validation_status"`
+	ValidationErrors json.RawMessage `json:"validation_errors"`
+	Metadata         json.RawMessage `json:"metadata"`
+	CreatedAt        time.Time       `json:"created_at"`
+	UpdatedAt        time.Time       `json:"updated_at"`
+}
+
+type EngageSocialPosts struct {
+	ID               uuid.UUID          `json:"id"`
+	TenantID         uuid.UUID          `json:"tenant_id"`
+	PillarID         pgtype.UUID        `json:"pillar_id"`
+	Title            string             `json:"title"`
+	Body             string             `json:"body"`
+	Objective        string             `json:"objective"`
+	Status           string             `json:"status"`
+	ApprovalStatus   string             `json:"approval_status"`
+	PublishStatus    string             `json:"publish_status"`
+	ScheduledAt      pgtype.Timestamptz `json:"scheduled_at"`
+	PublishedAt      pgtype.Timestamptz `json:"published_at"`
+	PublishedUrl     *string            `json:"published_url"`
+	OwnerUserID      pgtype.UUID        `json:"owner_user_id"`
+	ApprovedByUserID pgtype.UUID        `json:"approved_by_user_id"`
+	ApprovedAt       pgtype.Timestamptz `json:"approved_at"`
+	ComplianceNotes  *string            `json:"compliance_notes"`
+	UtmSource        *string            `json:"utm_source"`
+	UtmMedium        *string            `json:"utm_medium"`
+	UtmCampaign      *string            `json:"utm_campaign"`
+	Metadata         json.RawMessage    `json:"metadata"`
+	ArchivedAt       pgtype.Timestamptz `json:"archived_at"`
+	CreatedAt        time.Time          `json:"created_at"`
+	UpdatedAt        time.Time          `json:"updated_at"`
+	ContentBriefID   pgtype.UUID        `json:"content_brief_id"`
+}
+
+type EngageSocialPublishJobs struct {
+	ID             uuid.UUID          `json:"id"`
+	TenantID       uuid.UUID          `json:"tenant_id"`
+	PostID         uuid.UUID          `json:"post_id"`
+	ChannelID      uuid.UUID          `json:"channel_id"`
+	Provider       string             `json:"provider"`
+	Mode           string             `json:"mode"`
+	Status         string             `json:"status"`
+	IdempotencyKey *string            `json:"idempotency_key"`
+	ScheduledAt    pgtype.Timestamptz `json:"scheduled_at"`
+	AttemptedAt    pgtype.Timestamptz `json:"attempted_at"`
+	CompletedAt    pgtype.Timestamptz `json:"completed_at"`
+	ProviderPostID *string            `json:"provider_post_id"`
+	PublishedUrl   *string            `json:"published_url"`
+	ErrorCode      *string            `json:"error_code"`
+	ErrorMessage   *string            `json:"error_message"`
+	Metadata       json.RawMessage    `json:"metadata"`
+	CreatedAt      time.Time          `json:"created_at"`
+	UpdatedAt      time.Time          `json:"updated_at"`
+}
+
 type EngageTasks struct {
 	ID               uuid.UUID          `json:"id"`
 	TenantID         uuid.UUID          `json:"tenant_id"`
